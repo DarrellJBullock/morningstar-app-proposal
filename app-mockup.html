@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Star App — Screen Mockups</title>
+<meta name="claude:search" content="A gallery of eight concept phone screens for a church mobile app: welcome, home, watch, give, events, prayer, ministries and profile. Viewers browse the screens side by side. Dark charcoal phones with gold and crimson styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --c950:#121419; --c900:#1a1d24; --c800:#23272f; --c700:#2e333d; --c600:#3a3f49;
+    --slate:#8a909c; --muted:#b9b4a9;
+    --crimson:#8c0b22; --crimson-b:#a8122e; --crimson-d:#5e0716;
+    --gold:#d9b45a; --gold-l:#f4dc8f; --ivory:#f3ede1;
+    --gold-grad: linear-gradient(180deg,#fbe7a1 0%,#e2bd5e 45%,#b48a32 70%,#e9c96f 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:
+      radial-gradient(ellipse 60% 40% at 20% 0%, rgba(90,98,118,.3), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 90% 100%, rgba(140,11,34,.25), transparent 70%),
+      var(--c950);
+    color:var(--ivory);-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .gold{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cinzel{font-family:'Cinzel',serif}
+
+  header.page{max-width:1360px;margin:0 auto;padding:44px 28px 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  header.page .eyebrow{font-family:'Cinzel';letter-spacing:.3em;font-size:.75rem;color:var(--gold);font-weight:600}
+  header.page h1{font-family:'Cinzel';font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);margin:8px 0 6px}
+  header.page p{font-family:'Cormorant Garamond';font-size:1.25rem;color:#d8d2c6;max-width:620px}
+  .back{border:1px solid rgba(243,237,225,.25);padding:11px 20px;border-radius:999px;font-size:.88rem;font-weight:600}
+  .back:hover{border-color:var(--gold);color:var(--gold-l)}
+
+  .gallery{max-width:1360px;margin:0 auto;padding:40px 28px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:56px 28px;justify-items:center}
+  figure{display:flex;flex-direction:column;align-items:center}
+  figcaption{margin-top:20px;text-align:center}
+  figcaption b{font-family:'Cinzel';font-size:1rem;display:block;letter-spacing:.04em}
+  figcaption span{font-size:.85rem;color:var(--slate);display:block;max-width:260px;margin-top:4px}
+
+  /* Phone shell */
+  .phone{width:290px;height:610px;border-radius:46px;background:#0b0c0f;padding:11px;
+    box-shadow:0 0 0 2px #3a3f49,0 0 0 4px rgba(217,180,90,.3),0 36px 70px rgba(0,0,0,.6)}
+  .screen{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--c900);display:flex;flex-direction:column;font-size:12px;position:relative}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 0;font-size:11px;font-weight:600;height:34px}
+  .status .isl{width:86px;height:24px;background:#0b0c0f;border-radius:14px;position:absolute;left:50%;top:8px;transform:translateX(-50%)}
+  .status .sig{display:flex;gap:4px;align-items:center}
+  .body{flex:1;overflow:hidden;padding:0 14px}
+  .tabbar{display:flex;justify-content:space-around;padding:10px 4px 16px;background:var(--c950);border-top:1px solid #2a2e36}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8.5px;color:#6b707b}
+  .tab svg{width:20px;height:20px}
+  .tab.on{color:var(--gold)}
+  .h-title{font-family:'Cinzel';font-weight:700;font-size:17px;margin:8px 4px 12px}
+  .label{font-family:'Cinzel';font-size:10px;letter-spacing:.16em;color:var(--gold);margin:14px 4px 8px}
+  .card{background:var(--c800);border-radius:14px;padding:12px;margin-bottom:8px}
+  .row{display:flex;align-items:center;gap:10px}
+  .muted{color:var(--slate);font-size:10px}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:9.5px;font-weight:600}
+  .btn{display:flex;justify-content:center;align-items:center;gap:6px;border-radius:999px;font-weight:700;font-size:12px;padding:11px}
+  .btn-gold{background:var(--gold-grad);color:#2a1a05}
+  .btn-crim{background:var(--crimson);color:var(--ivory)}
+  .btn-line{border:1px solid rgba(217,180,90,.45);color:var(--gold-l)}
+  .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(140,11,34,.25);border:1px solid rgba(168,18,46,.55);color:var(--gold-l);flex-shrink:0}
+  .ico svg{width:17px;height:17px}
+  .live i{width:6px;height:6px;border-radius:50%;background:#ff5a6e;animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+
+  /* 1. Welcome */
+  .welcome{background:
+      radial-gradient(ellipse 90% 50% at 50% 35%, rgba(90,98,118,.35), transparent 70%),
+      var(--c900);justify-content:space-between}
+  .mark{text-align:center;margin-top:70px;position:relative}
+  .mark .cross{width:30px;height:52px;margin:0 auto -6px}
+  .mark .ms{font-family:'Cinzel';font-weight:700;font-size:27px;letter-spacing:.02em}
+  .mark .inst{font-family:'Cinzel';font-weight:600;color:var(--crimson-b);letter-spacing:.32em;font-size:12px;margin-top:2px}
+  .mark .cogic{font-family:'Cinzel';font-weight:600;font-size:9.5px;letter-spacing:.08em;margin-top:4px}
+  .mark .swoosh{position:absolute;left:-6px;right:-6px;top:20px;height:120px;pointer-events:none}
+  .welcome .tag{font-family:'Cormorant Garamond';font-style:italic;font-size:16px;color:#d8d2c6;text-align:center;margin-top:34px;padding:0 24px}
+  .welcome .actions{padding:0 22px 34px;display:grid;gap:10px}
+  .welcome .guest{text-align:center;font-size:11px;color:var(--slate);margin-top:4px}
+
+  /* 2. Home */
+  .live-card{border-radius:18px;padding:15px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--crimson),var(--crimson-d))}
+  .live-card::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;border:10px solid rgba(244,220,143,.16)}
+  .live-card h4{font-family:'Cormorant Garamond';font-size:19px;font-weight:600;margin:8px 0 2px}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+  .quick div{text-align:center;font-size:9.5px;color:#c9c4b9}
+  .quick span{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 5px;border-radius:14px;background:var(--c700);border:1px solid rgba(217,180,90,.25);color:var(--gold)}
+  .quick svg{width:19px;height:19px}
+  .verse{border-left:2px solid var(--gold);padding:8px 10px;background:rgba(217,180,90,.06);border-radius:0 10px 10px 0}
+  .verse p{font-family:'Cormorant Garamond';font-style:italic;font-size:13.5px;color:var(--gold-l);line-height:1.35}
+  .date{width:38px;text-align:center;border-right:1px solid var(--c600);padding-right:9px}
+  .date b{display:block;font-size:15px;color:var(--gold-l);font-family:'Cinzel'}
+  .date small{font-size:8.5px;color:var(--slate);letter-spacing:.1em}
+
+  /* 3. Watch */
+  .player{height:150px;border-radius:14px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#3a3f49 0%,#1a1d24 60%),var(--c800);display:grid;place-items:center}
+  .player .playbtn{width:48px;height:48px;border-radius:50%;background:var(--gold-grad);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .player .bar{position:absolute;left:12px;right:12px;bottom:12px;height:3px;background:rgba(255,255,255,.2);border-radius:2px}
+  .player .bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--crimson-b);border-radius:2px}
+  .player .tl{position:absolute;left:12px;top:10px}
+  .chips{display:flex;gap:6px;margin:12px 0 4px;overflow:hidden}
+  .chip{padding:5px 11px;border-radius:999px;background:var(--c800);font-size:10px;white-space:nowrap;color:#c9c4b9}
+  .chip.on{background:var(--crimson);color:var(--ivory)}
+  .thumb{width:62px;height:44px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;color:var(--gold-l)}
+
+  /* 4. Give */
+  .amount{text-align:center;padding:16px 0 10px}
+  .amount .v{font-family:'Cinzel';font-size:38px;font-weight:700}
+  .amount .cur{font-size:20px;vertical-align:super;color:var(--gold)}
+  .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+  .presets div{text-align:center;padding:8px 0;border-radius:10px;background:var(--c800);font-weight:600;font-size:11px}
+  .presets .on{background:rgba(217,180,90,.15);border:1px solid var(--gold);color:var(--gold-l)}
+  .select{display:flex;justify-content:space-between;align-items:center;background:var(--c800);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+  .toggle{width:34px;height:20px;border-radius:999px;background:var(--crimson-b);position:relative}
+  .toggle::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--ivory)}
+  .secure{display:flex;gap:6px;justify-content:center;align-items:center;font-size:9.5px;color:var(--slate);margin-top:8px}
+
+  /* 5. Events */
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+  .week div{text-align:center;padding:7px 0;border-radius:11px;font-size:9px;color:var(--slate)}
+  .week b{display:block;font-size:13px;color:var(--ivory);margin-top:2px;font-family:'Cinzel'}
+  .week .on{background:var(--crimson)}
+  .week .on,.week .on b{color:var(--ivory)}
+  .week .dot{position:relative}
+  .week .dot::after{content:"";position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+  .ev-hero{border-radius:14px;overflow:hidden;background:var(--c800);margin-bottom:10px}
+  .ev-hero .art{height:86px;background:linear-gradient(120deg,var(--crimson-d),var(--crimson) 55%,#b48a32);position:relative}
+  .ev-hero .art span{position:absolute;left:12px;bottom:8px;font-family:'Cinzel';font-weight:700;font-size:15px;color:var(--gold-l);text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .ev-hero .info{padding:10px 12px}
+
+  /* 6. Prayer */
+  .textarea{background:var(--c800);border:1px solid var(--c600);border-radius:12px;padding:11px;height:78px;color:var(--slate);font-size:11px;line-height:1.4}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--c800);border-radius:999px;padding:3px;margin:8px 0}
+  .seg div{text-align:center;padding:6px;border-radius:999px;font-size:10px;color:var(--slate);font-weight:600}
+  .seg .on{background:var(--c600);color:var(--gold-l)}
+  .praying{display:inline-flex;gap:5px;align-items:center;font-size:9.5px;color:var(--gold-l);background:rgba(217,180,90,.1);padding:4px 9px;border-radius:999px;margin-top:8px}
+  .avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:10px;flex-shrink:0}
+
+  /* 7. Ministries */
+  .search{display:flex;gap:8px;align-items:center;background:var(--c800);border-radius:12px;padding:9px 12px;color:var(--slate);font-size:11px;margin-bottom:12px}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mcard{background:var(--c800);border-radius:14px;padding:12px;border:1px solid rgba(217,180,90,.1)}
+  .mcard .ico{margin-bottom:8px}
+  .mcard b{font-size:11.5px;display:block}
+  .mcard.joined{border-color:rgba(217,180,90,.5)}
+  .check{font-size:9px;color:var(--gold-l);margin-top:3px;display:block}
+
+  /* 8. Profile */
+  .prof{text-align:center;padding:6px 0 12px}
+  .prof .av{width:66px;height:66px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),var(--crimson-d));display:grid;place-items:center;font-family:'Cinzel';font-size:22px;font-weight:700;color:var(--gold-l);box-shadow:0 0 0 2px var(--gold)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+  .stats div{background:var(--c800);border-radius:12px;padding:9px 0;text-align:center}
+  .stats b{display:block;font-family:'Cinzel';font-size:14px;color:var(--gold-l)}
+  .list .item{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #2a2e36;font-size:11.5px}
+  .list .item:last-child{border:0}
+  .list .item .chev{margin-left:auto;color:var(--slate)}
+
+  .note{max-width:1360px;margin:0 auto;padding:0 28px 60px;text-align:center;color:var(--slate);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-playf" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5.3-5-5.9"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-pray" viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v4a7 7 0 0 1-14 0z" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="15" cy="12" r="1" fill="currentColor"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></g></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="page">
+  <div>
+    <div class="eyebrow">CONCEPT DESIGN · FOR EXECUTIVE REVIEW</div>
+    <h1>A Look Inside <span class="gold">the Morning Star App</span></h1>
+    <p>Eight key screens showing how members would worship, give, connect, and pray — all in the church's own colors.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="back" href="index.html">← Back to Proposal</a><a class="back" href="app-prototype.html" style="background:var(--gold-grad);color:#2a1a05;border-color:transparent">Try It Live →</a></div>
+</header>
+
+<main class="gallery">
+
+<!-- 1. WELCOME -->
+<figure>
+  <div class="phone"><div class="screen welcome">
+    <div>
+      <div class="status"><span>9:41</span><span class="isl"></span><span class="sig">●●● ▮</span></div>
+      <div class="mark">
+        <svg class="swoosh" viewBox="0 0 260 120" preserveAspectRatio="none"><path d="M10 28 C 80 4, 150 6, 196 22 C 140 16, 70 22, 10 34 Z M 236 40 C 268 80, 250 112, 150 112 C 90 112, 40 104, 18 98 C 70 100, 150 104, 200 96 C 246 88, 250 64, 236 40 Z" fill="#8c0b22"/></svg>
+        <svg class="cross" viewBox="0 0 30 52"><path d="M12 0h6v14h12v6H18v32h-6V20H0v-6h12z" fill="#a8122e"/></svg>
+        <div class="ms gold">MORNING STAR</div>
+        <div class="inst">INSTITUTIONAL</div>
+        <div class="cogic gold">CHURCH OF GOD IN CHRIST</div>
+      </div>
+      <p class="tag">“The bright and morning star” — welcome home.</p>
+    </div>
+    <div class="actions">
+      <div class="btn btn-gold">Create Account</div>
+      <div class="btn btn-line">Sign In</div>
+      <div class="guest">Visiting? <span style="color:var(--gold-l);font-weight:600">Continue as guest</span></div>
+    </div>
+  </div></div>
+  <figcaption><b>Welcome</b><span>Branded sign-in, with a guest path for first-time visitors.</span></figcaption>
+</figure>
+
+<!-- 2. HOME -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span class="isl"></span><span class="sig">●●● ▮</span></div>
+    <div class="body">
+      <div class="row" style="justify-content:space-between;margin:8px 4px 12px">
+        <div><div class="muted">Good morning, Sister Johnson</div><div class="cinzel gold" style="font-weight:700;font-size:16px">MORNING STAR</div></div>
+        <div class="ico" style="width:32px;height:32px;position:relative"><svg><use href="#i-bell"/></svg><span style="position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--crimson-b);border:2px solid var(--c900)"></span></div>
+      </div>
+      <div class="live-card">
+        <span class="pill live" style="background:rgba(0,0,0,.3)"><i></i>LIVE NOW</span>
+        <h4>Sunday Morning Worship</h4>
+        <p style="opacity:.8;font-size:11px">Join the service from anywhere</p>
+        <div class="btn btn-gold" style="display:inline-flex;padding:7px 14px;font-size:11px;margin-top:10px">▶ Watch</div>
+      </div>
+      <div class="quick">
+        <div><span><svg><use href="#i-heart"/></svg></span>Give</div>
+        <div><span><svg><use href="#i-book"/></svg></span>Bible</div>
+        <div><span><svg><use href="#i-pray"/></svg></span>Prayer</div>
+        <div><span><svg><use href="#i-cal"/></svg></span>Events</div>
+      </div>
+      <div class="label">VERSE OF THE DAY</div>
+      <div class="verse"><p>“This is the day which the LORD hath made; we will rejoice and be glad in it.”</p><span class="muted">Psalm 118:24</span></div>
+      <div class="label">THIS WEEK</div>
+      <div class="card row"><div class="date"><b>10</b><small>WED</small></div><div><b style="font-size:12px">Bible Study</b><div class="muted">7:00 PM · Fellowship Hall</div></div></div>
+    </div>
+    <div class="tabbar">
+      <div class="tab on"><svg><use href="#i-home"/></svg>Home</div>
+      <div class="tab"><svg><use href="#i-play"/></svg>Watch</div>
+      <div class="tab"><svg><use href="#i-heart"/></svg>Give</div>
+      <div class="tab"><svg><use href="#i-users"/></svg>Connect</div>
+      <div class="tab"><svg><use href="#i-user"/></svg>Me</div>
+    </div>
+  </div></div>
+  <figcaption><b>Home</b><span>Live service, quick actions, daily verse, and what's happening this week.</span></figcaption>
+</figure>
+
+<!-- 3. WATCH -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span class="isl"></span><span class="sig">●●● ▮</span></div>
+    <div class="body">
+      <div class="h-title">Watch</div>
+      <div class="player">
+        <span class="pill live tl" style="background:var(--crimson)"><i></i>LIVE · 1:12:40</span>
+        <div class="playbtn"><svg width="20" height="20" style="color:#2a1a05;margin-left:3px"><use href="#i-playf"/></svg></div>
+        <div class="bar"></div>
+      </div>
+      <div style="margin:10px 2px 0"><b style="font-size:13px">Sunday Morning Worship</b><div class="muted">Pastor's message · Sanctuary</div></div>
+      <div class="chips"><span class="chip on">All</span><span class="chip">Sermons</span><span class="chip">Bible Study</span><span class="chip">Music</span></div>
+      <div class="label">SERMON SERIES</div>
+      <div class="card row"><div class="thumb" style="background:linear-gradient(135deg,var(--crimson),var(--crimson-d))"><svg width="16" height="16"><use href="#i-playf"/></svg></div><div style="flex:1"><b style="font-size:11.5px">Walking in Faith</b><div class="muted">Part 3 · 48 min</div></div><svg width="16" height="16" style="color:var(--slate)"><use href="#i-dl"/></svg></div>
+      <div class="card row"><div class="thumb" style="background:linear-gradient(135deg,#b48a32,#5e4515)"><svg width="16" height="16"><use href="#i-playf"/></svg></div><div style="flex:1"><b style="font-size:11.5px">The Power of Prayer</b><div class="muted">Part 2 · 52 min</div></div><svg width="16" height="16" style="color:var(--slate)"><use href="#i-dl"/></svg></div>
+      <div class="card row"><div class="thumb" style="background:linear-gradient(135deg,#3a3f49,#1a1d24)"><svg width="16" height="16"><use href="#i-playf"/></svg></div><div style="flex:1"><b style="font-size:11.5px">Holy Ghost Revival</b><div class="muted">Night 1 · 1 hr 05 min</div></div><svg width="16" height="16" style="color:var(--slate)"><use href="#i-dl"/></svg></div>
+    </div>
+    <div class="tabbar">
+      <div class="tab"><svg><use href="#i-home"/></svg>Home</div>
+      <div class="tab on"><svg><use href="#i-play"/></svg>Watch</div>
+      <div class="tab"><svg><use href="#i-heart"/></svg>Give</div>
+      <div class="tab"><svg><use href="#i-users"/></svg>Connect</div>
+      <div class="tab"><svg><use href="#i-user"/></svg>Me</div>
+    </div>
+  </div></div>
+  <figcaption><b>Watch</b><span>Livestream plus a sermon library by series, downloadable for offline listening.</span></figcaption>
+</figure>
+
+<!-- 4. GIVE -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span class="isl"></span><span class="sig">●●● ▮</span></div>
+    <div class="body">
+      <div class="h-title">Give</div>
+      <div class="amount"><span class="cur">$</span><span class="v gold">100</span><div class="muted" style="margin-top:2px">“God loveth a cheerful giver.” — 2 Cor. 9:7</div></div>
+      <div class="presets"><div>$25</div><div>$50</div><div class="on">$100</div><div>Other</div></div>
+      <div class="select"><div class="row"><div class="ico" style="width:30px;height:30px"><svg><use href="#i-heart"/></svg></div><div><div class="muted">Fund</div><b style="font-size:11.5px">Tithes &amp; Offerings</b></div></div><svg width="14" height="14" style="color:var(--slate)"><use href="#i-chev"/></svg></div>
+      <div class="select"><div class="row"><div class="ico" style="width:30px;height:30px"><svg><use href="#i-cal"/></svg></div><div><div class="muted">Make this recurring</div><b style="font-size:11.5px">Every Sunday</b></div></div><div class="toggle"></div></div>
+      <div class="select"><div class="row"><div class="ico" style="width:30px;height:30px"><svg><use href="#i-lock"/></svg></div><div><div class="muted">Pay with</div><b style="font-size:11.5px">Bank account ••12</b></div></div><svg width="14" height="14" style="color:var(--slate)"><use href="#i-chev"/></svg></div>
+      <div class="btn btn-gold" style="margin-top:10px">Give $100</div>
+      <div class="secure"><svg width="11" height="11"><use href="#i-lock"/></svg>Secure giving · Year-end statements included</div>
+    </div>
+    <div class="tabbar">
+      <div class="tab"><svg><use href="#i-home"/></svg>Home</div>
+      <div class="tab"><svg><use href="#i-play"/></svg>Watch</div>
+      <div class="tab on"><svg><use href="#i-heart"/></svg>Give</div>
+      <div class="tab"><svg><use href="#i-users"/></svg>Connect</div>
+      <div class="tab"><svg><use href="#i-user"/></svg>Me</div>
+    </div>
+  </div></div>
+  <figcaption><b>Give</b><span>Tithes, offerings, and special funds in a few taps, with recurring giving.</span></figcaption>
+</figure>
+
+<!-- 5. EVENTS -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span class="isl"></span><span class="sig">●●● ▮</span></div>
+    <div class="body">
+      <div class="row" style="justify-content:space-between"><div class="h-title">Events</div><span class="muted" style="margin-right:4px">December</span></div>
+      <div class="week">
+        <div>SUN<b>7</b></div><div>MON<b>8</b></div><div>TUE<b>9</b></div><div class="on">WED<b>10</b></div><div>THU<b>11</b></div><div class="dot">FRI<b>12</b></div><div class="dot">SAT<b>13</b></div>
+      </div>
+      <div class="ev-hero">
+        <div class="art"><span>Christmas Program</span></div>
+        <div class="info">
+          <div class="row" style="justify-content:space-between"><div><b style="font-size:12px">Children's Christmas Pageant</b><div class="muted">Sun, Dec 21 · 4:00 PM · Sanctuary</div></div></div>
+          <div class="row" style="margin-top:9px;gap:6px"><div class="btn btn-gold" style="flex:1;padding:7px;font-size:10.5px">RSVP</div><div class="btn btn-line" style="flex:1;padding:7px;font-size:10.5px">Add to Calendar</div></div>
+        </div>
+      </div>
+      <div class="label">TODAY</div>
+      <div class="card row"><div class="date"><b>7:00</b><small>PM</small></div><div style="flex:1"><b style="font-size:11.5px">Mid-Week Bible Study</b><div class="muted row" style="gap:3px"><svg width="10" height="10"><use href="#i-pin"/></svg>Fellowship Hall</div></div><span class="pill" style="background:rgba(217,180,90,.15);color:var(--gold-l)">Going</span></div>
+      <div class="card row"><div class="date"><b>8:30</b><small>PM</small></div><div style="flex:1"><b style="font-size:11.5px">Choir Rehearsal</b><div class="muted row" style="gap:3px"><svg width="10" height="10"><use href="#i-pin"/></svg>Choir Room</div></div></div>
+    </div>
+    <div class="tabbar">
+      <div class="tab"><svg><use href="#i-home"/></svg>Home</div>
+      <div class="tab"><svg><use href="#i-play"/></svg>Watch</div>
+      <div class="tab"><svg><use href="#i-heart"/></svg>Give</div>
+      <div class="tab on"><svg><use href="#i-users"/></svg>Connect</div>
+      <div class="tab"><svg><use href="#i-user"/></svg>Me</div>
+    </div>
+  </div></div>
+  <figcaption><b>Events</b><span>Church calendar with RSVP and one-tap add to your phone's calendar.</span></figcaption>
+</figure>
+
+<!-- 6. PRAYER -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span class="isl"></span><span class="sig">●●● ▮</span></div>
+    <div class="body">
+      <div class="h-title">Prayer</div>
+      <div class="textarea">Share your prayer request…</div>
+      <div class="seg"><div class="on">Prayer team only</div><div>Share with church</div></div>
+      <div class="btn btn-crim" style="padding:9px">Submit Request</div>
+      <div class="label">PRAYER WALL</div>
+      <div class="card">
+        <div class="row"><div class="avatar" style="background:var(--crimson)">MW</div><div><b style="font-size:11px">Mother Williams</b><div class="muted">2h ago</div></div></div>
+        <p style="font-size:11px;color:var(--muted);margin-top:7px;line-height:1.4">Please pray for traveling mercies as our family heads to the Holy Convocation.</p>
+        <span class="praying"><svg width="11" height="11"><use href="#i-pray"/></svg>24 praying</span>
+      </div>
+      <div class="card">
+        <div class="row"><div class="avatar" style="background:#b48a32;color:#2a1a05">DT</div><div><b style="font-size:11px">Deacon Thomas</b><div class="muted">5h ago</div></div></div>
+        <p style="font-size:11px;color:var(--muted);margin-top:7px;line-height:1.4">Praise report! Healing after surgery — thank you, church family.</p>
+        <span class="praying"><svg width="11" height="11"><use href="#i-star"/></svg>41 rejoicing</span>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tab"><svg><use href="#i-home"/></svg>Home</div>
+      <div class="tab"><svg><use href="#i-play"/></svg>Watch</div>
+      <div class="tab"><svg><use href="#i-heart"/></svg>Give</div>
+      <div class="tab on"><svg><use href="#i-users"/></svg>Connect</div>
+      <div class="tab"><svg><use href="#i-user"/></svg>Me</div>
+    </div>
+  </div></div>
+  <figcaption><b>Prayer</b><span>Private requests to the prayer team, or a shared wall for intercession and praise reports.</span></figcaption>
+</figure>
+
+<!-- 7. MINISTRIES -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span class="isl"></span><span class="sig">●●● ▮</span></div>
+    <div class="body">
+      <div class="h-title">Ministries</div>
+      <div class="search"><svg width="13" height="13"><use href="#i-search"/></svg>Find a ministry or group</div>
+      <div class="mgrid">
+        <div class="mcard joined"><div class="ico"><svg><use href="#i-music"/></svg></div><b>Mass Choir</b><span class="check">✓ Member</span></div>
+        <div class="mcard"><div class="ico"><svg><use href="#i-door"/></svg></div><b>Usher Board</b><span class="muted">Serve on Sundays</span></div>
+        <div class="mcard"><div class="ico"><svg><use href="#i-star"/></svg></div><b>YPWW</b><span class="muted">Youth &amp; young adults</span></div>
+        <div class="mcard joined"><div class="ico"><svg><use href="#i-book"/></svg></div><b>Sunday School</b><span class="check">✓ Member</span></div>
+        <div class="mcard"><div class="ico"><svg><use href="#i-globe"/></svg></div><b>Missions</b><span class="muted">Outreach &amp; service</span></div>
+        <div class="mcard"><div class="ico"><svg><use href="#i-users"/></svg></div><b>Women's Dept.</b><span class="muted">Fellowship &amp; study</span></div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tab"><svg><use href="#i-home"/></svg>Home</div>
+      <div class="tab"><svg><use href="#i-play"/></svg>Watch</div>
+      <div class="tab"><svg><use href="#i-heart"/></svg>Give</div>
+      <div class="tab on"><svg><use href="#i-users"/></svg>Connect</div>
+      <div class="tab"><svg><use href="#i-user"/></svg>Me</div>
+    </div>
+  </div></div>
+  <figcaption><b>Ministries</b><span>Browse and join auxiliaries, with group updates and schedules.</span></figcaption>
+</figure>
+
+<!-- 8. PROFILE -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span class="isl"></span><span class="sig">●●● ▮</span></div>
+    <div class="body">
+      <div class="row" style="justify-content:space-between"><div class="h-title">My Profile</div><svg width="18" height="18" style="color:var(--slate);margin-right:4px"><use href="#i-gear"/></svg></div>
+      <div class="prof"><div class="av">SJ</div><b style="font-size:14px">Sister Angela Johnson</b><div class="muted">Member · Mass Choir · Sunday School</div></div>
+      <div class="stats"><div><b>2</b><span class="muted">Ministries</span></div><div><b>3</b><span class="muted">RSVPs</span></div><div><b>12</b><span class="muted">Saved</span></div></div>
+      <div class="list">
+        <div class="item"><div class="ico" style="width:30px;height:30px"><svg><use href="#i-heart"/></svg></div>Giving History &amp; Statements<svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></div>
+        <div class="item"><div class="ico" style="width:30px;height:30px"><svg><use href="#i-users"/></svg></div>My Family<svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></div>
+        <div class="item"><div class="ico" style="width:30px;height:30px"><svg><use href="#i-bell"/></svg></div>Notification Preferences<svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></div>
+        <div class="item"><div class="ico" style="width:30px;height:30px"><svg><use href="#i-lock"/></svg></div>Privacy &amp; Directory<svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tab"><svg><use href="#i-home"/></svg>Home</div>
+      <div class="tab"><svg><use href="#i-play"/></svg>Watch</div>
+      <div class="tab"><svg><use href="#i-heart"/></svg>Give</div>
+      <div class="tab"><svg><use href="#i-users"/></svg>Connect</div>
+      <div class="tab on"><svg><use href="#i-user"/></svg>Me</div>
+    </div>
+  </div></div>
+  <figcaption><b>My Profile</b><span>Giving history, family, notification settings, and privacy controls.</span></figcaption>
+</figure>
+
+</main>
+
+<p class="note">Concept mockups for discussion. Names, events, and content shown are sample placeholders.</p>
+
+</body>
+</html>

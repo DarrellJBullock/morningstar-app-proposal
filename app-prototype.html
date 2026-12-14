@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Star App — Interactive Prototype</title>
+<meta name="claude:search" content="A clickable phone prototype of a church mobile app. Viewers tap through tabs to watch a livestream, try a sample gift flow, RSVP to events, post prayer requests, join ministries and read scripture. Nothing is saved or charged. Dark phone frame in gold and crimson.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --c950:#121419; --c900:#1a1d24; --c800:#23272f; --c700:#2e333d; --c600:#3a3f49;
+    --slate:#8a909c; --muted:#b9b4a9;
+    --crimson:#8c0b22; --crimson-b:#a8122e; --crimson-d:#5e0716;
+    --gold:#d9b45a; --gold-l:#f4dc8f; --ivory:#f3ede1;
+    --gold-grad: linear-gradient(180deg,#fbe7a1 0%,#e2bd5e 45%,#b48a32 70%,#e9c96f 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:
+      radial-gradient(ellipse 60% 40% at 20% 0%, rgba(90,98,118,.3), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 90% 100%, rgba(140,11,34,.25), transparent 70%),
+      var(--c950);
+    color:var(--ivory);-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+  .gold{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cinzel{font-family:'Cinzel',serif}
+
+  /* Page layout */
+  .stage{max-width:1180px;margin:0 auto;padding:40px 28px 60px;display:grid;grid-template-columns:1fr 360px 1fr;gap:48px;align-items:center;min-height:100vh}
+  .side .eyebrow{font-family:'Cinzel';letter-spacing:.3em;font-size:.72rem;color:var(--gold);font-weight:600}
+  .side h1{font-family:'Cinzel';font-weight:600;font-size:clamp(1.6rem,2.6vw,2.2rem);margin:10px 0 12px;line-height:1.2}
+  .side p{font-family:'Cormorant Garamond';font-size:1.2rem;color:#d8d2c6}
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .plink{border:1px solid rgba(243,237,225,.25);padding:9px 16px;border-radius:999px;font-size:.82rem;font-weight:600}
+  .plink:hover{border-color:var(--gold);color:var(--gold-l)}
+  .jump h3{font-family:'Cinzel';font-size:.78rem;letter-spacing:.22em;color:var(--gold);margin-bottom:12px;font-weight:600}
+  .jump button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border-radius:12px;font-size:.9rem;color:#c9c4b9;border:1px solid transparent;margin-bottom:4px}
+  .jump button:hover{background:rgba(35,39,47,.7)}
+  .jump button.on{background:rgba(140,11,34,.25);border-color:rgba(168,18,46,.6);color:var(--ivory)}
+  .jump button span{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--c800);font-size:.7rem;color:var(--gold-l);font-family:'Cinzel'}
+  .hint{margin-top:18px;font-size:.8rem;color:var(--slate);line-height:1.5}
+
+  /* Phone shell */
+  .phone{width:340px;height:712px;border-radius:52px;background:#0b0c0f;padding:12px;margin:0 auto;
+    box-shadow:0 0 0 2px #3a3f49,0 0 0 4px rgba(217,180,90,.3),0 40px 80px rgba(0,0,0,.6)}
+  .screen{width:100%;height:100%;border-radius:41px;overflow:hidden;overflow:clip;background:var(--c900);display:flex;flex-direction:column;font-size:12.5px;position:relative}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 0;font-size:11.5px;font-weight:600;height:40px;flex-shrink:0;position:relative;z-index:5}
+  .status .isl{width:96px;height:27px;background:#0b0c0f;border-radius:15px;position:absolute;left:50%;top:9px;transform:translateX(-50%)}
+  .views{flex:1;position:relative;overflow:hidden;overflow:clip}
+  .view{position:absolute;inset:0;overflow-y:auto;padding:0 16px 18px;scrollbar-width:none;opacity:0;pointer-events:none;transform:translateX(18px);transition:opacity .25s,transform .25s}
+  .view::-webkit-scrollbar{display:none}
+  .view.on{opacity:1;pointer-events:auto;transform:none}
+  .tabbar{display:flex;justify-content:space-around;padding:10px 4px 20px;background:var(--c950);border-top:1px solid #2a2e36;flex-shrink:0}
+  .tabbar.hide{display:none}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;color:#6b707b;padding:2px 8px;transition:color .15s}
+  .tab svg{width:21px;height:21px}
+  .tab.on{color:var(--gold)}
+  .tab:hover{color:#a3a8b2}.tab.on:hover{color:var(--gold)}
+
+  .h-title{font-family:'Cinzel';font-weight:700;font-size:18px;margin:8px 4px 12px}
+  .topbar{display:flex;align-items:center;gap:8px;margin:6px 0 10px}
+  .backbtn{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--c800);color:var(--gold-l)}
+  .backbtn svg{width:16px;height:16px;transform:rotate(180deg)}
+  .label{font-family:'Cinzel';font-size:10.5px;letter-spacing:.16em;color:var(--gold);margin:16px 4px 8px}
+  .card{background:var(--c800);border-radius:14px;padding:12px;margin-bottom:8px;display:block;width:100%}
+  button.card{transition:background .15s}
+  button.card:hover{background:var(--c700)}
+  .row{display:flex;align-items:center;gap:10px}
+  .muted{color:var(--slate);font-size:10.5px}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:9.5px;font-weight:600}
+  .btn{display:flex;justify-content:center;align-items:center;gap:6px;border-radius:999px;font-weight:700;font-size:12.5px;padding:12px;width:100%;text-align:center;transition:transform .1s,filter .15s}
+  .btn:active{transform:scale(.97)}
+  .btn:hover{filter:brightness(1.08)}
+  .btn-gold{background:var(--gold-grad);color:#2a1a05}
+  .btn-crim{background:var(--crimson);color:var(--ivory)}
+  .btn-line{border:1px solid rgba(217,180,90,.45);color:var(--gold-l)}
+  .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(140,11,34,.25);border:1px solid rgba(168,18,46,.55);color:var(--gold-l);flex-shrink:0}
+  .ico svg{width:17px;height:17px}
+  .live i{width:6px;height:6px;border-radius:50%;background:#ff5a6e;animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+
+  /* Welcome */
+  #v-welcome{display:flex;flex-direction:column;justify-content:space-between;padding:0;
+    background:radial-gradient(ellipse 90% 50% at 50% 35%, rgba(90,98,118,.35), transparent 70%),var(--c900)}
+  .mark{text-align:center;margin-top:80px;position:relative}
+  .mark .cross{width:34px;height:58px;margin:0 auto -6px;display:block}
+  .mark .ms{font-family:'Cinzel';font-weight:700;font-size:31px;letter-spacing:.02em}
+  .mark .inst{font-family:'Cinzel';font-weight:600;color:var(--crimson-b);letter-spacing:.32em;font-size:13.5px;margin-top:2px}
+  .mark .cogic{font-family:'Cinzel';font-weight:600;font-size:10.5px;letter-spacing:.08em;margin-top:4px}
+  .mark .swoosh{position:absolute;left:-4px;right:-4px;top:24px;height:136px;pointer-events:none}
+  .tagline{font-family:'Cormorant Garamond';font-style:italic;font-size:17px;color:#d8d2c6;text-align:center;margin-top:38px;padding:0 26px}
+  .actions{padding:0 24px 30px;display:grid;gap:10px}
+  .guest{text-align:center;font-size:11.5px;color:var(--slate);margin-top:4px}
+  .guest button{color:var(--gold-l);font-weight:600}
+
+  /* Home */
+  .live-card{border-radius:18px;padding:16px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--crimson),var(--crimson-d))}
+  .live-card::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;border:10px solid rgba(244,220,143,.16);pointer-events:none}
+  .live-card h4{font-family:'Cormorant Garamond';font-size:21px;font-weight:600;margin:8px 0 2px}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+  .quick button{text-align:center;font-size:10px;color:#c9c4b9}
+  .quick span{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 5px;border-radius:15px;background:var(--c700);border:1px solid rgba(217,180,90,.25);color:var(--gold);transition:background .15s}
+  .quick button:hover span{background:var(--c600)}
+  .quick svg{width:21px;height:21px}
+  .verse{border-left:2px solid var(--gold);padding:9px 11px;background:rgba(217,180,90,.06);border-radius:0 10px 10px 0}
+  .verse p{font-family:'Cormorant Garamond';font-style:italic;font-size:14.5px;color:var(--gold-l);line-height:1.35}
+  .date{width:42px;text-align:center;border-right:1px solid var(--c600);padding-right:9px;flex-shrink:0}
+  .date b{display:block;font-size:15px;color:var(--gold-l);font-family:'Cinzel'}
+  .date small{font-size:8.5px;color:var(--slate);letter-spacing:.1em}
+  .bell{position:relative;width:34px;height:34px}
+  .bell .dot{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--crimson-b);border:2px solid var(--c900)}
+
+  /* Watch */
+  .player{height:172px;border-radius:14px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#3a3f49 0%,#1a1d24 60%),var(--c800);display:grid;place-items:center}
+  .player.playing{background:linear-gradient(160deg,#4a2028 0%,#1a1d24 70%)}
+  .playbtn{width:54px;height:54px;border-radius:50%;background:var(--gold-grad);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5);color:#2a1a05}
+  .playbtn svg{width:22px;height:22px}
+  .bar{position:absolute;left:12px;right:12px;bottom:12px;height:3px;background:rgba(255,255,255,.2);border-radius:2px}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--crimson-b);border-radius:2px;width:38%;transition:width .5s linear}
+  .player .tl{position:absolute;left:12px;top:10px}
+  .eq{position:absolute;right:14px;top:12px;display:none;gap:2px;align-items:flex-end;height:14px}
+  .player.playing .eq{display:flex}
+  .eq i{width:3px;background:var(--gold);animation:eq .9s infinite ease-in-out}
+  .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:4px}50%{height:14px}}
+  .chips{display:flex;gap:6px;margin:12px 0 4px;overflow-x:auto;scrollbar-width:none}
+  .chip{padding:6px 12px;border-radius:999px;background:var(--c800);font-size:10.5px;white-space:nowrap;color:#c9c4b9}
+  .chip.on{background:var(--crimson);color:var(--ivory)}
+  .thumb{width:64px;height:46px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;color:var(--gold-l)}
+  .sermon.now{outline:1px solid rgba(217,180,90,.55)}
+  .dl{color:var(--slate);padding:4px}
+  .dl.done{color:var(--gold)}
+
+  /* Give */
+  .amount{text-align:center;padding:14px 0 10px}
+  .amount input{background:none;border:0;outline:0;font-family:'Cinzel';font-size:42px;font-weight:700;width:150px;text-align:center;color:var(--gold-l)}
+  .amount .cur{font-size:22px;vertical-align:super;color:var(--gold);font-family:'Cinzel'}
+  .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+  .presets button{text-align:center;padding:9px 0;border-radius:10px;background:var(--c800);font-weight:600;font-size:11.5px;border:1px solid transparent}
+  .presets .on{background:rgba(217,180,90,.15);border-color:var(--gold);color:var(--gold-l)}
+  .select{display:flex;justify-content:space-between;align-items:center;background:var(--c800);border-radius:12px;padding:11px 12px;margin-bottom:8px;width:100%}
+  .toggle{width:38px;height:22px;border-radius:999px;background:var(--c600);position:relative;transition:background .2s;flex-shrink:0}
+  .toggle::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:var(--ivory);transition:left .2s}
+  .toggle.on{background:var(--crimson-b)}
+  .toggle.on::after{left:18px}
+  .secure{display:flex;gap:6px;justify-content:center;align-items:center;font-size:10px;color:var(--slate);margin-top:10px}
+
+  /* Events */
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+  .week button{text-align:center;padding:7px 0;border-radius:11px;font-size:9px;color:var(--slate);position:relative}
+  .week b{display:block;font-size:13.5px;color:var(--ivory);margin-top:2px;font-family:'Cinzel'}
+  .week button.on{background:var(--crimson);color:var(--ivory)}
+  .week button.has::after{content:"";position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+  .ev-hero{border-radius:14px;overflow:hidden;background:var(--c800);margin-bottom:10px}
+  .ev-hero .art{height:92px;background:linear-gradient(120deg,var(--crimson-d),var(--crimson) 55%,#b48a32);position:relative}
+  .ev-hero .art span{position:absolute;left:12px;bottom:8px;font-family:'Cinzel';font-weight:700;font-size:16px;color:var(--gold-l);text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .ev-hero .info{padding:11px 12px}
+  .going{background:rgba(217,180,90,.15);color:var(--gold-l)}
+  .rsvp-sm{padding:5px 10px;border-radius:999px;font-size:9.5px;font-weight:600;border:1px solid rgba(217,180,90,.45);color:var(--gold-l)}
+  .rsvp-sm.going{border-color:transparent}
+
+  /* Connect segmented */
+  .seg{display:grid;background:var(--c800);border-radius:999px;padding:3px;margin:4px 0 12px}
+  .seg.two{grid-template-columns:1fr 1fr}.seg.three{grid-template-columns:1fr 1fr 1fr}
+  .seg button{text-align:center;padding:7px;border-radius:999px;font-size:10.5px;color:var(--slate);font-weight:600}
+  .seg button.on{background:var(--c600);color:var(--gold-l)}
+  .subview{display:none}.subview.on{display:block}
+
+  /* Prayer */
+  textarea{width:100%;background:var(--c800);border:1px solid var(--c600);border-radius:12px;padding:11px;height:84px;color:var(--ivory);font:inherit;font-size:12px;line-height:1.4;resize:none;outline:0}
+  textarea:focus{border-color:var(--gold)}
+  textarea::placeholder{color:var(--slate)}
+  .praying{display:inline-flex;gap:5px;align-items:center;font-size:10px;color:var(--gold-l);background:rgba(217,180,90,.1);padding:5px 10px;border-radius:999px;margin-top:8px;border:1px solid transparent}
+  .praying.on{border-color:var(--gold);background:rgba(217,180,90,.2)}
+  .avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:10px;flex-shrink:0}
+  .post p{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.45}
+
+  /* Ministries */
+  .search{display:flex;gap:8px;align-items:center;background:var(--c800);border-radius:12px;padding:10px 12px;margin-bottom:12px;color:var(--slate)}
+  .search input{background:none;border:0;outline:0;color:var(--ivory);font:inherit;font-size:12px;flex:1}
+  .search input::placeholder{color:var(--slate)}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mcard{background:var(--c800);border-radius:14px;padding:12px;border:1px solid rgba(217,180,90,.1);transition:border-color .2s}
+  .mcard .ico{margin-bottom:8px}
+  .mcard b{font-size:12px;display:block}
+  .mcard.joined{border-color:rgba(217,180,90,.55)}
+  .mcard .st{font-size:9.5px;margin-top:3px;display:block;color:var(--slate)}
+  .mcard.joined .st{color:var(--gold-l)}
+
+  /* Profile */
+  .prof{text-align:center;padding:6px 0 12px}
+  .prof .av{width:72px;height:72px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),var(--crimson-d));display:grid;place-items:center;font-family:'Cinzel';font-size:24px;font-weight:700;color:var(--gold-l);box-shadow:0 0 0 2px var(--gold)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+  .stats div{background:var(--c800);border-radius:12px;padding:9px 0;text-align:center}
+  .stats b{display:block;font-family:'Cinzel';font-size:15px;color:var(--gold-l)}
+  .item{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #2a2e36;font-size:12px;width:100%}
+  .item .chev{margin-left:auto;color:var(--slate)}
+  .item:hover{color:var(--gold-l)}
+
+  /* Bible */
+  .scripture{font-family:'Cormorant Garamond';font-size:17px;line-height:1.6;color:#e7e0d2}
+  .scripture sup{font-family:'Inter';font-size:9px;color:var(--gold);margin-right:3px;font-weight:600}
+  .scripture .hl{background:rgba(217,180,90,.18);border-radius:3px}
+  .book-pick{display:flex;justify-content:space-between;align-items:center;background:var(--c800);border-radius:12px;padding:9px 12px;margin-bottom:12px}
+  .book-pick b{font-family:'Cinzel';font-size:14px}
+  .size{display:flex;gap:6px}
+  .size button{width:28px;height:28px;border-radius:8px;background:var(--c700);font-weight:700;color:var(--gold-l)}
+
+  /* Sheet + toast */
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--c800);border-radius:24px 24px 0 0;padding:10px 18px 26px;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:21}
+  .sheet.on{transform:none}
+  .grab{width:40px;height:4px;border-radius:2px;background:var(--c600);margin:0 auto 14px}
+  .sheet h4{font-family:'Cinzel';font-size:15px;margin-bottom:10px}
+  .opt{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #2f343d;width:100%;font-size:12.5px}
+  .opt:last-child{border:0}
+  .opt .radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--c600)}
+  .opt.on .radio{border-color:var(--gold);box-shadow:inset 0 0 0 4px var(--c800);background:var(--gold)}
+  .thanks{text-align:center;padding:8px 0 4px}
+  .thanks .seal{width:64px;height:64px;margin:4px auto 12px;border-radius:50%;background:var(--gold-grad);display:grid;place-items:center;color:#2a1a05}
+  .thanks .seal svg{width:30px;height:30px}
+  .toast{position:absolute;left:50%;top:50px;transform:translate(-50%,-14px);background:var(--ivory);color:#1a1d24;font-weight:600;font-size:11.5px;padding:9px 16px;border-radius:999px;opacity:0;transition:all .25s;z-index:30;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .note{text-align:center;color:var(--slate);font-size:.8rem;padding:0 28px 40px}
+
+  @media (max-width:1050px){
+    .stage{grid-template-columns:1fr;gap:32px;padding-top:30px}
+    .side.left{text-align:center}.links{justify-content:center}
+    .side.right{max-width:420px;margin:0 auto;width:100%}
+  }
+  @media (max-width:400px){ .phone{transform:scale(.9);transform-origin:top center} }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-playf" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h4v16H7zM14 4h4v16h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5.3-5-5.9"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-pray" viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v4a7 7 0 0 1-14 0z" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="15" cy="12" r="1" fill="currentColor"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></g></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-hands" viewBox="0 0 24 24"><path d="M12 21V11M8 21l-3-6V7a1.5 1.5 0 0 1 3 0v6M16 21l3-6V7a1.5 1.5 0 0 0-3 0v6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <aside class="side left">
+    <div class="eyebrow">INTERACTIVE PROTOTYPE</div>
+    <h1>Try the <span class="gold">Morning Star App</span></h1>
+    <p>Tap around just like on a real phone. Watch a service, give, RSVP to an event, join a ministry, or send a prayer request.</p>
+    <div class="links">
+      <a class="plink" href="index.html">← Proposal</a>
+      <a class="plink" href="app-mockup.html">All Screens</a>
+      <button class="plink" id="resetBtn">↺ Restart Demo</button>
+    </div>
+  </aside>
+
+  <div>
+  <div class="phone"><div class="screen" id="screen">
+    <div class="status"><span id="clock">9:41</span><span class="isl"></span><span>●●● ▮</span></div>
+
+    <div class="views">
+
+      <!-- WELCOME -->
+      <section class="view on" id="v-welcome">
+        <div>
+          <div class="mark">
+            <svg class="swoosh" viewBox="0 0 260 120" preserveAspectRatio="none"><path d="M10 28 C 80 4, 150 6, 196 22 C 140 16, 70 22, 10 34 Z M 236 40 C 268 80, 250 112, 150 112 C 90 112, 40 104, 18 98 C 70 100, 150 104, 200 96 C 246 88, 250 64, 236 40 Z" fill="#8c0b22"/></svg>
+            <svg class="cross" viewBox="0 0 30 52"><path d="M12 0h6v14h12v6H18v32h-6V20H0v-6h12z" fill="#a8122e"/></svg>
+            <div class="ms gold">MORNING STAR</div>
+            <div class="inst">INSTITUTIONAL</div>
+            <div class="cogic gold">CHURCH OF GOD IN CHRIST</div>
+          </div>
+          <p class="tagline">“The bright and morning star” — welcome home.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-gold" data-signin="member">Create Account</button>
+          <button class="btn btn-line" data-signin="member">Sign In</button>
+          <div class="guest">Visiting? <button data-signin="guest">Continue as guest</button></div>
+        </div>
+      </section>
+
+      <!-- HOME -->
+      <section class="view" id="v-home">
+        <div class="row" style="justify-content:space-between;margin:6px 4px 12px">
+          <div><div class="muted" id="greet">Good morning, Sister Johnson</div><div class="cinzel gold" style="font-weight:700;font-size:17px">MORNING STAR</div></div>
+          <button class="ico bell" data-go="notifications" aria-label="Notifications"><svg><use href="#i-bell"/></svg><span class="dot" id="bellDot"></span></button>
+        </div>
+        <div class="live-card">
+          <span class="pill live" style="background:rgba(0,0,0,.3)"><i></i>LIVE NOW</span>
+          <h4>Sunday Morning Worship</h4>
+          <p style="opacity:.8;font-size:11px">Join the service from anywhere</p>
+          <button class="btn btn-gold" style="display:inline-flex;width:auto;padding:8px 16px;font-size:11px;margin-top:10px" data-go="watch" data-autoplay="1">▶ Watch Live</button>
+        </div>
+        <div class="quick">
+          <button data-go="give"><span><svg><use href="#i-heart"/></svg></span>Give</button>
+          <button data-go="bible"><span><svg><use href="#i-book"/></svg></span>Bible</button>
+          <button data-go="connect" data-sub="prayer"><span><svg><use href="#i-pray"/></svg></span>Prayer</button>
+          <button data-go="connect" data-sub="events"><span><svg><use href="#i-cal"/></svg></span>Events</button>
+        </div>
+        <div class="label">VERSE OF THE DAY</div>
+        <button class="verse" data-go="bible" style="width:100%"><p>“This is the day which the LORD hath made; we will rejoice and be glad in it.”</p><span class="muted">Psalm 118:24 · Tap to read</span></button>
+        <div class="label">THIS WEEK</div>
+        <button class="card row" data-go="connect" data-sub="events"><div class="date"><b>10</b><small>WED</small></div><div><b style="font-size:12px">Mid-Week Bible Study</b><div class="muted">7:00 PM · Fellowship Hall</div></div></button>
+        <button class="card row" data-go="connect" data-sub="events"><div class="date"><b>12</b><small>FRI</small></div><div><b style="font-size:12px">Youth Night</b><div class="muted">6:30 PM · Youth Center</div></div></button>
+      </section>
+
+      <!-- WATCH -->
+      <section class="view" id="v-watch">
+        <div class="h-title">Watch</div>
+        <div class="player" id="player">
+          <span class="pill live tl" style="background:var(--crimson)" id="liveTag"><i></i>LIVE</span>
+          <div class="eq"><i></i><i></i><i></i></div>
+          <button class="playbtn" id="playBtn" aria-label="Play"><svg><use href="#i-playf"/></svg></button>
+          <div class="bar"><i id="prog"></i></div>
+        </div>
+        <div style="margin:10px 2px 0"><b style="font-size:13.5px" id="nowTitle">Sunday Morning Worship</b><div class="muted" id="nowSub">Live from the Sanctuary</div></div>
+        <div class="chips" id="chips">
+          <button class="chip on" data-f="all">All</button><button class="chip" data-f="sermon">Sermons</button><button class="chip" data-f="study">Bible Study</button><button class="chip" data-f="music">Music</button>
+        </div>
+        <div class="label">RECENT &amp; SERIES</div>
+        <div id="sermons"></div>
+      </section>
+
+      <!-- GIVE -->
+      <section class="view" id="v-give">
+        <div class="h-title">Give</div>
+        <div class="amount"><span class="cur">$</span><input id="amt" type="text" inputmode="numeric" value="100" aria-label="Amount"><div class="muted" style="margin-top:2px">“God loveth a cheerful giver.” — 2 Cor. 9:7</div></div>
+        <div class="presets" id="presets"><button data-v="25">$25</button><button data-v="50">$50</button><button data-v="100" class="on">$100</button><button data-v="other">Other</button></div>
+        <button class="select" id="fundBtn"><div class="row"><div class="ico" style="width:32px;height:32px"><svg><use href="#i-heart"/></svg></div><div style="text-align:left"><div class="muted">Fund</div><b style="font-size:12px" id="fundName">Tithes &amp; Offerings</b></div></div><svg width="14" height="14" style="color:var(--slate)"><use href="#i-chev"/></svg></button>
+        <button class="select" id="recurBtn"><div class="row"><div class="ico" style="width:32px;height:32px"><svg><use href="#i-cal"/></svg></div><div style="text-align:left"><div class="muted">Make this recurring</div><b style="font-size:12px" id="recurTxt">One time</b></div></div><div class="toggle" id="recurTog"></div></button>
+        <div class="select"><div class="row"><div class="ico" style="width:32px;height:32px"><svg><use href="#i-lock"/></svg></div><div><div class="muted">Pay with</div><b style="font-size:12px">Bank account ••12</b></div></div><span class="muted">Demo</span></div>
+        <button class="btn btn-gold" style="margin-top:10px" id="giveBtn">Give $100</button>
+        <div class="secure"><svg width="11" height="11"><use href="#i-lock"/></svg>Secure giving · Year-end statements included</div>
+      </section>
+
+      <!-- CONNECT -->
+      <section class="view" id="v-connect">
+        <div class="h-title">Connect</div>
+        <div class="seg three" id="connectSeg">
+          <button data-sub="ministries" class="on">Ministries</button><button data-sub="events">Events</button><button data-sub="prayer">Prayer</button>
+        </div>
+
+        <div class="subview on" id="s-ministries">
+          <label class="search"><svg width="13" height="13"><use href="#i-search"/></svg><input id="mSearch" placeholder="Find a ministry or group"></label>
+          <div class="mgrid" id="mgrid"></div>
+        </div>
+
+        <div class="subview" id="s-events">
+          <div class="row" style="justify-content:space-between;margin:0 2px 8px"><b class="cinzel" style="font-size:13px">December</b><span class="muted">Tap a day</span></div>
+          <div class="week" id="week"></div>
+          <div class="ev-hero">
+            <div class="art"><span>Christmas Program</span></div>
+            <div class="info">
+              <b style="font-size:12.5px">Children's Christmas Pageant</b><div class="muted">Sun, Dec 21 · 4:00 PM · Sanctuary</div>
+              <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-gold" style="flex:1;padding:8px;font-size:11px" id="heroRsvp">RSVP</button><button class="btn btn-line" style="flex:1;padding:8px;font-size:11px" data-toast="Added to your calendar">Add to Calendar</button></div>
+            </div>
+          </div>
+          <div class="label" id="dayLabel">WEDNESDAY, DEC 10</div>
+          <div id="dayEvents"></div>
+        </div>
+
+        <div class="subview" id="s-prayer">
+          <textarea id="prayerText" placeholder="Share your prayer request…"></textarea>
+          <div class="seg two" id="prayerSeg" style="margin:8px 0"><button class="on" data-p="private">Prayer team only</button><button data-p="public">Share with church</button></div>
+          <button class="btn btn-crim" style="padding:10px" id="prayerSubmit">Submit Request</button>
+          <div class="label">PRAYER WALL</div>
+          <div id="wall"></div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="view" id="v-me">
+        <div class="h-title">My Profile</div>
+        <div class="prof"><div class="av" id="avInit">SJ</div><b style="font-size:14.5px" id="profName">Sister Angela Johnson</b><div class="muted" id="profSub">Member</div></div>
+        <div class="stats"><div><b id="stMin">2</b><span class="muted">Ministries</span></div><div><b id="stRsvp">1</b><span class="muted">RSVPs</span></div><div><b id="stGive">$0</b><span class="muted">Given (demo)</span></div></div>
+        <button class="item" data-go="history"><div class="ico" style="width:32px;height:32px"><svg><use href="#i-heart"/></svg></div>Giving History &amp; Statements<svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></button>
+        <button class="item" data-toast="Family profiles — coming in full version"><div class="ico" style="width:32px;height:32px"><svg><use href="#i-users"/></svg></div>My Family<svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></button>
+        <button class="item" data-go="notifications"><div class="ico" style="width:32px;height:32px"><svg><use href="#i-bell"/></svg></div>Notifications<svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></button>
+        <button class="item" data-toast="Privacy settings — coming in full version"><div class="ico" style="width:32px;height:32px"><svg><use href="#i-lock"/></svg></div>Privacy &amp; Directory<svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></button>
+        <button class="item" id="signOut" style="border:0"><div class="ico" style="width:32px;height:32px"><svg><use href="#i-out"/></svg></div>Sign Out</button>
+      </section>
+
+      <!-- BIBLE -->
+      <section class="view" id="v-bible">
+        <div class="topbar"><button class="backbtn" data-back aria-label="Back"><svg><use href="#i-chev"/></svg></button><b class="cinzel" style="font-size:16px">Bible</b><span class="muted" style="margin-left:auto">KJV</span></div>
+        <div class="book-pick"><b id="chapName">Psalm 23</b><div class="size"><button id="smaller">A−</button><button id="bigger">A+</button></div></div>
+        <div class="scripture" id="scripture"></div>
+        <div class="row" style="gap:8px;margin-top:16px"><button class="btn btn-line" style="padding:9px;font-size:11px" id="chapToggle">Read Psalm 118 →</button></div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="view" id="v-notifications">
+        <div class="topbar"><button class="backbtn" data-back aria-label="Back"><svg><use href="#i-chev"/></svg></button><b class="cinzel" style="font-size:16px">Notifications</b></div>
+        <button class="card row" data-go="watch" data-autoplay="1"><div class="ico"><svg><use href="#i-play"/></svg></div><div><b style="font-size:12px">We're live!</b><div class="muted">Sunday Morning Worship has started · now</div></div></button>
+        <button class="card row" data-go="connect" data-sub="events"><div class="ico"><svg><use href="#i-cal"/></svg></div><div><b style="font-size:12px">Bible Study tonight</b><div class="muted">7:00 PM in the Fellowship Hall · 1h</div></div></button>
+        <button class="card row" data-go="connect" data-sub="prayer"><div class="ico"><svg><use href="#i-pray"/></svg></div><div><b style="font-size:12px">Praise report</b><div class="muted">Deacon Thomas shared good news · 5h</div></div></button>
+        <div class="card row"><div class="ico"><svg><use href="#i-star"/></svg></div><div><b style="font-size:12px">Christmas Pageant volunteers needed</b><div class="muted">From the Sunday School Dept. · 1d</div></div></div>
+      </section>
+
+      <!-- GIVING HISTORY -->
+      <section class="view" id="v-history">
+        <div class="topbar"><button class="backbtn" data-back aria-label="Back"><svg><use href="#i-chev"/></svg></button><b class="cinzel" style="font-size:16px">Giving History</b></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="muted">Given in this demo</div><div class="cinzel gold" style="font-size:28px;font-weight:700" id="histTotal">$0</div><button class="btn btn-line" style="margin-top:10px;padding:8px;font-size:11px" data-toast="Statement emailed (demo)">Download 2026 Statement</button></div>
+        <div class="label">TRANSACTIONS</div>
+        <div id="histList"><p class="muted" style="padding:4px">No gifts yet — try the Give tab.</p></div>
+      </section>
+
+    </div>
+
+    <nav class="tabbar hide" id="tabbar">
+      <button class="tab on" data-go="home"><svg><use href="#i-home"/></svg>Home</button>
+      <button class="tab" data-go="watch"><svg><use href="#i-play"/></svg>Watch</button>
+      <button class="tab" data-go="give"><svg><use href="#i-heart"/></svg>Give</button>
+      <button class="tab" data-go="connect"><svg><use href="#i-users"/></svg>Connect</button>
+      <button class="tab" data-go="me"><svg><use href="#i-user"/></svg>Me</button>
+    </nav>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  </div>
+
+  <aside class="side right">
+    <div class="jump">
+      <h3>JUMP TO A SCREEN</h3>
+      <button data-jump="welcome"><span>1</span>Welcome &amp; Sign In</button>
+      <button data-jump="home"><span>2</span>Home</button>
+      <button data-jump="watch"><span>3</span>Watch &amp; Sermons</button>
+      <button data-jump="give"><span>4</span>Give</button>
+      <button data-jump="connect" data-sub="events"><span>5</span>Events</button>
+      <button data-jump="connect" data-sub="prayer"><span>6</span>Prayer</button>
+      <button data-jump="connect" data-sub="ministries"><span>7</span>Ministries</button>
+      <button data-jump="me"><span>8</span>My Profile</button>
+      <button data-jump="bible"><span>9</span>Bible Reader</button>
+    </div>
+    <p class="hint">Things to try: play the livestream · change the gift amount and fund · RSVP to the pageant · tap “Praying” on a request · join a ministry · check your giving history after giving.</p>
+  </aside>
+</div>
+
+<p class="note">Concept prototype for discussion. No real payments, accounts, or messages are processed. Names, events, and content are sample placeholders.</p>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const TABS = ['home','watch','give','connect','me'];
+  const SUBPAGES = { bible:'home', notifications:'home', history:'me' };
+  let current = 'welcome', stack = [], guest = false;
+
+  /* ---------- toast & sheet ---------- */
+  let tt;
+  function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),1900); }
+  function openSheet(html){ $('#sheetBody').innerHTML=html; $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); }
+  function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); }
+  $('#scrim').onclick = closeSheet;
+
+  /* ---------- navigation ---------- */
+  function go(view, {sub, push=true} = {}){
+    if (push && current !== view && !TABS.includes(view)) stack.push(current);
+    if (TABS.includes(view)) stack = [];
+    $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-'+view));
+    const v = $('#v-'+view); v.scrollTop = 0;
+    current = view;
+    $('#tabbar').classList.toggle('hide', view === 'welcome');
+    const tab = TABS.includes(view) ? view : SUBPAGES[view];
+    $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.go === tab));
+    if (view === 'connect') setSub(sub || currentSub);
+    if (view === 'history') renderHistory();
+    if (view === 'notifications') $('#bellDot').style.display='none';
+    if (view !== 'watch' && playing) togglePlay(false);
+    // side jump highlight
+    $$('.jump button').forEach(b => b.classList.toggle('on', b.dataset.jump === view && (view!=='connect' || b.dataset.sub === currentSub)));
+    closeSheet();
+  }
+  function back(){ go(stack.pop() || 'home', {push:false}); }
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-go],[data-back],[data-toast],[data-jump]');
+    if (!el) return;
+    if (el.hasAttribute('data-back')) return back();
+    if (el.dataset.toast) return toast(el.dataset.toast);
+    if (el.dataset.jump) {
+      if (el.dataset.jump !== 'welcome' && current === 'welcome') signIn(false);
+      return go(el.dataset.jump, {sub: el.dataset.sub});
+    }
+    go(el.dataset.go, {sub: el.dataset.sub});
+    if (el.dataset.autoplay) setTimeout(()=>togglePlay(true), 250);
+  });
+
+  /* ---------- sign in ---------- */
+  function signIn(isGuest){
+    guest = isGuest;
+    const h = new Date().getHours();
+    const tod = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    $('#greet').textContent = guest ? `${tod}, welcome to Morning Star` : `${tod}, Sister Johnson`;
+    $('#profName').textContent = guest ? 'Guest' : 'Sister Angela Johnson';
+    $('#avInit').textContent = guest ? 'G' : 'SJ';
+    updateProfile();
+  }
+  $$('[data-signin]').forEach(b => b.onclick = () => { signIn(b.dataset.signin === 'guest'); go('home'); toast(guest ? 'Welcome, guest!' : 'Signed in — welcome back'); });
+  $('#signOut').onclick = () => { go('welcome'); toast('Signed out'); };
+
+  /* ---------- clock ---------- */
+  const tick = () => { const d=new Date(); $('#clock').textContent = d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}).replace(/\s?[AP]M/,''); };
+  tick(); setInterval(tick, 30000);
+
+  /* ---------- watch ---------- */
+  const SERMONS = [
+    {t:'Walking in Faith', s:'Part 3 · 48 min', f:'sermon', g:'linear-gradient(135deg,#8c0b22,#5e0716)'},
+    {t:'The Power of Prayer', s:'Part 2 · 52 min', f:'sermon', g:'linear-gradient(135deg,#b48a32,#5e4515)'},
+    {t:'Wednesday Bible Study: Romans 8', s:'Teaching · 1 hr 10 min', f:'study', g:'linear-gradient(135deg,#3a3f49,#1a1d24)'},
+    {t:'Holy Ghost Revival', s:'Night 1 · 1 hr 05 min', f:'sermon', g:'linear-gradient(135deg,#5e0716,#2e333d)'},
+    {t:'Mass Choir: Sunday Selections', s:'Music · 22 min', f:'music', g:'linear-gradient(135deg,#d9b45a,#8c0b22)'},
+    {t:'Sunday School Lesson Review', s:'Teaching · 35 min', f:'study', g:'linear-gradient(135deg,#2e333d,#8c0b22)'},
+  ];
+  let filter = 'all', nowIdx = -1, playing = false, prog = 38, timer, downloaded = new Set();
+  function renderSermons(){
+    $('#sermons').innerHTML = SERMONS.map((x,i) => (filter==='all'||x.f===filter) ? `
+      <div class="card row sermon ${i===nowIdx?'now':''}" data-i="${i}" style="cursor:pointer">
+        <div class="thumb" style="background:${x.g}"><svg width="16" height="16"><use href="#i-${i===nowIdx&&playing?'pause':'playf'}"/></svg></div>
+        <div style="flex:1"><b style="font-size:12px">${x.t}</b><div class="muted">${x.s}</div></div>
+        <button class="dl ${downloaded.has(i)?'done':''}" data-dl="${i}" aria-label="Download"><svg width="16" height="16"><use href="#i-${downloaded.has(i)?'check':'dl'}"/></svg></button>
+      </div>` : '').join('');
+  }
+  $('#sermons').addEventListener('click', e => {
+    const dl = e.target.closest('[data-dl]');
+    if (dl) { const i=+dl.dataset.dl; downloaded.has(i)?downloaded.delete(i):downloaded.add(i); renderSermons(); return toast(downloaded.has(i)?'Saved for offline listening':'Removed from downloads'); }
+    const c = e.target.closest('.sermon'); if (!c) return;
+    const i = +c.dataset.i;
+    if (i === nowIdx) return togglePlay();
+    nowIdx = i; prog = 0;
+    $('#nowTitle').textContent = SERMONS[i].t; $('#nowSub').textContent = SERMONS[i].s;
+    $('#liveTag').style.display = 'none';
+    $('#v-watch').scrollTop = 0;
+    togglePlay(true);
+  });
+  function togglePlay(force){
+    playing = force ?? !playing;
+    $('#player').classList.toggle('playing', playing);
+    $('#playBtn').innerHTML = `<svg><use href="#i-${playing?'pause':'playf'}"/></svg>`;
+    clearInterval(timer);
+    if (playing) timer = setInterval(() => { prog = (prog + .6) % 100; $('#prog').style.width = prog+'%'; }, 500);
+    renderSermons();
+  }
+  $('#playBtn').onclick = () => togglePlay();
+  $('#chips').onclick = e => { const c=e.target.closest('.chip'); if(!c) return; $$('.chip').forEach(x=>x.classList.toggle('on',x===c)); filter=c.dataset.f; renderSermons(); };
+
+  /* ---------- give ---------- */
+  const FUNDS = ['Tithes & Offerings','Building Fund','Missions','Benevolence','Youth Ministry'];
+  let fund = FUNDS[0], recurring = false, gifts = [];
+  const amtEl = $('#amt');
+  const fmt = n => '$' + n.toLocaleString();
+  const amount = () => Math.max(0, parseInt(amtEl.value.replace(/\D/g,'')) || 0);
+  function syncGive(){ const a=amount(); $('#giveBtn').textContent = a ? `Give ${fmt(a)}${recurring?' weekly':''}` : 'Enter an amount'; $$('#presets button').forEach(b=>b.classList.toggle('on', b.dataset.v==String(a))); }
+  amtEl.addEventListener('input', () => { amtEl.value = amtEl.value.replace(/\D/g,'').slice(0,6); syncGive(); });
+  $('#presets').onclick = e => { const b=e.target.closest('button'); if(!b) return;
+    if (b.dataset.v==='other'){ amtEl.value=''; amtEl.focus(); $$('#presets button').forEach(x=>x.classList.toggle('on',x===b)); syncGive(); return; }
+    amtEl.value = b.dataset.v; syncGive(); };
+  $('#recurBtn').onclick = () => { recurring=!recurring; $('#recurTog').classList.toggle('on',recurring); $('#recurTxt').textContent = recurring?'Every Sunday':'One time'; syncGive(); };
+  $('#fundBtn').onclick = () => {
+    openSheet(`<h4>Choose a Fund</h4>` + FUNDS.map(f=>`<button class="opt ${f===fund?'on':''}" data-fund="${f}">${f}<span class="radio"></span></button>`).join(''));
+  };
+  $('#sheetBody').addEventListener('click', e => {
+    const f = e.target.closest('[data-fund]');
+    if (f){ fund=f.dataset.fund; $('#fundName').textContent=fund; closeSheet(); }
+    if (e.target.closest('[data-done]')) { closeSheet(); }
+    if (e.target.closest('[data-history]')) { go('history'); }
+  });
+  $('#giveBtn').onclick = () => {
+    const a = amount(); if (!a) { amtEl.focus(); return toast('Enter an amount to give'); }
+    gifts.unshift({a, fund, recurring, when: new Date()});
+    updateProfile();
+    openSheet(`<div class="thanks"><div class="seal"><svg><use href="#i-check"/></svg></div>
+      <h4 class="gold" style="font-size:18px">Thank You!</h4>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:4px">Your ${recurring?'weekly ':''}gift of <b style="color:var(--ivory)">${fmt(a)}</b> to <b style="color:var(--ivory)">${fund}</b> was received.</p>
+      <p class="muted" style="margin-bottom:14px">Demo only — no payment was processed.</p>
+      <button class="btn btn-gold" data-done>Done</button>
+      <button class="btn" style="color:var(--gold-l);margin-top:4px" data-history>View Giving History</button></div>`);
+  };
+  function renderHistory(){
+    const total = gifts.reduce((s,g)=>s+g.a,0);
+    $('#histTotal').textContent = fmt(total);
+    $('#histList').innerHTML = gifts.length ? gifts.map(g=>`<div class="card row"><div class="ico"><svg><use href="#i-heart"/></svg></div><div style="flex:1"><b style="font-size:12px">${g.fund}</b><div class="muted">${g.when.toLocaleDateString([], {month:'short',day:'numeric'})}${g.recurring?' · Weekly':''}</div></div><b class="cinzel" style="color:var(--gold-l)">${fmt(g.a)}</b></div>`).join('') : '<p class="muted" style="padding:4px">No gifts yet — try the Give tab.</p>';
+  }
+
+  /* ---------- connect ---------- */
+  let currentSub = 'ministries';
+  function setSub(sub){
+    currentSub = sub;
+    $$('#connectSeg button').forEach(b=>b.classList.toggle('on', b.dataset.sub===sub));
+    $$('.subview').forEach(s=>s.classList.toggle('on', s.id==='s-'+sub));
+    $$('.jump button').forEach(b => b.classList.toggle('on', b.dataset.jump==='connect' && b.dataset.sub===sub));
+  }
+  $('#connectSeg').onclick = e => { const b=e.target.closest('button'); if(b){ setSub(b.dataset.sub); $('#v-connect').scrollTop=0; } };
+
+  /* ministries */
+  const MIN = [
+    {n:'Mass Choir', d:'Rehearsal Thursdays', i:'music', j:true},
+    {n:'Usher Board', d:'Serve on Sundays', i:'door'},
+    {n:'YPWW', d:'Youth & young adults', i:'star'},
+    {n:'Sunday School', d:'All ages · 9:30 AM', i:'book', j:true},
+    {n:'Missions', d:'Outreach & service', i:'globe'},
+    {n:"Women's Dept.", d:'Fellowship & study', i:'users'},
+    {n:"Men's Fellowship", d:'Monthly breakfast', i:'users'},
+    {n:'Prayer Warriors', d:'Intercessory prayer', i:'pray'},
+  ];
+  function renderMin(){
+    const q = $('#mSearch').value.toLowerCase();
+    $('#mgrid').innerHTML = MIN.map((m,i)=> m.n.toLowerCase().includes(q) ? `
+      <button class="mcard ${m.j?'joined':''}" data-m="${i}"><div class="ico"><svg><use href="#i-${m.i}"/></svg></div><b>${m.n}</b><span class="st">${m.j?'✓ Member · tap to leave':m.d}</span></button>` : '').join('') || '<p class="muted" style="grid-column:1/-1;padding:8px">No ministries match.</p>';
+  }
+  $('#mSearch').oninput = renderMin;
+  $('#mgrid').onclick = e => { const c=e.target.closest('[data-m]'); if(!c) return; const m=MIN[+c.dataset.m];
+    if (guest && !m.j) return toast('Create an account to join ministries');
+    m.j=!m.j; renderMin(); updateProfile(); toast(m.j?`You joined ${m.n}`:`You left ${m.n}`); };
+
+  /* events */
+  const DAYS = [
+    {d:7, w:'SUN', ev:[{t:'Sunday School',time:'9:30',ap:'AM',loc:'Education Wing'},{t:'Morning Worship',time:'11:00',ap:'AM',loc:'Sanctuary'}]},
+    {d:8, w:'MON', ev:[]},
+    {d:9, w:'TUE', ev:[{t:'Prayer Warriors',time:'12:00',ap:'PM',loc:'Prayer Room'}]},
+    {d:10,w:'WED', ev:[{t:'Mid-Week Bible Study',time:'7:00',ap:'PM',loc:'Fellowship Hall',g:true},{t:'Choir Rehearsal',time:'8:30',ap:'PM',loc:'Choir Room'}]},
+    {d:11,w:'THU', ev:[{t:'Usher Board Meeting',time:'6:30',ap:'PM',loc:'Room 104'}]},
+    {d:12,w:'FRI', ev:[{t:'Youth Night (YPWW)',time:'6:30',ap:'PM',loc:'Youth Center'}]},
+    {d:13,w:'SAT', ev:[{t:'Community Food Drive',time:'10:00',ap:'AM',loc:'Parking Lot'}]},
+  ];
+  const FULL = {SUN:'SUNDAY',MON:'MONDAY',TUE:'TUESDAY',WED:'WEDNESDAY',THU:'THURSDAY',FRI:'FRIDAY',SAT:'SATURDAY'};
+  let day = 3, heroGoing = false;
+  function renderWeek(){
+    $('#week').innerHTML = DAYS.map((x,i)=>`<button class="${i===day?'on':''} ${x.ev.length?'has':''}" data-d="${i}">${x.w}<b>${x.d}</b></button>`).join('');
+    const D = DAYS[day];
+    $('#dayLabel').textContent = `${FULL[D.w]}, DEC ${D.d}`;
+    $('#dayEvents').innerHTML = D.ev.length ? D.ev.map((e,j)=>`
+      <div class="card row"><div class="date"><b>${e.time}</b><small>${e.ap}</small></div>
+      <div style="flex:1"><b style="font-size:12px">${e.t}</b><div class="muted row" style="gap:3px"><svg width="10" height="10"><use href="#i-pin"/></svg>${e.loc}</div></div>
+      <button class="rsvp-sm ${e.g?'going':''}" data-e="${j}">${e.g?'Going ✓':'RSVP'}</button></div>`).join('')
+      : '<div class="card muted" style="text-align:center;padding:16px">No events scheduled.</div>';
+  }
+  $('#week').onclick = e => { const b=e.target.closest('[data-d]'); if(b){ day=+b.dataset.d; renderWeek(); } };
+  $('#dayEvents').onclick = e => { const b=e.target.closest('[data-e]'); if(!b) return; const ev=DAYS[day].ev[+b.dataset.e]; ev.g=!ev.g; renderWeek(); updateProfile(); toast(ev.g?`RSVP confirmed: ${ev.t}`:'RSVP cancelled'); };
+  $('#heroRsvp').onclick = () => { heroGoing=!heroGoing; const b=$('#heroRsvp'); b.textContent = heroGoing?'Going ✓':'RSVP'; b.classList.toggle('btn-gold',!heroGoing); b.classList.toggle('btn-line',heroGoing); updateProfile(); toast(heroGoing?'See you at the pageant!':'RSVP cancelled'); };
+
+  /* prayer */
+  let pMode = 'private';
+  const WALL = [
+    {n:'Mother Williams', i:'MW', c:'var(--crimson)', t:'2h ago', b:'Please pray for traveling mercies as our family heads to the Holy Convocation.', k:'pray', count:24},
+    {n:'Deacon Thomas', i:'DT', c:'#b48a32', t:'5h ago', b:'Praise report! Healing after surgery — thank you, church family.', k:'praise', count:41},
+    {n:'Bro. Davis', i:'BD', c:'#3a3f49', t:'1d ago', b:'Pray for my job interview on Monday. Trusting God for favor.', k:'pray', count:17},
+  ];
+  function renderWall(){
+    $('#wall').innerHTML = WALL.map((p,i)=>`<div class="card post">
+      <div class="row"><div class="avatar" style="background:${p.c};${p.c==='#b48a32'?'color:#2a1a05':''}">${p.i}</div><div><b style="font-size:11.5px">${p.n}</b><div class="muted">${p.t}</div></div></div>
+      <p>${p.b}</p>
+      <button class="praying ${p.on?'on':''}" data-p="${i}"><svg width="11" height="11"><use href="#i-${p.k==='praise'?'star':'pray'}"/></svg>${p.count} ${p.k==='praise'?'rejoicing':'praying'}</button></div>`).join('');
+  }
+  $('#wall').onclick = e => { const b=e.target.closest('[data-p]'); if(!b) return; const p=WALL[+b.dataset.p]; p.on=!p.on; p.count+=p.on?1:-1; renderWall(); if(p.on) toast(p.k==='praise'?'Rejoicing with them 🙌':'Thank you for praying'); };
+  $('#prayerSeg').onclick = e => { const b=e.target.closest('button'); if(!b) return; pMode=b.dataset.p; $$('#prayerSeg button').forEach(x=>x.classList.toggle('on',x===b)); };
+  $('#prayerSubmit').onclick = () => {
+    const txt = $('#prayerText').value.trim().replace(/[<>&]/g,'');
+    if (!txt) { $('#prayerText').focus(); return toast('Write your request first'); }
+    if (pMode==='public') { WALL.unshift({n: guest?'Guest':'Sister Johnson', i: guest?'G':'SJ', c:'var(--crimson-d)', t:'Just now', b:txt, k:'pray', count:0}); renderWall(); }
+    $('#prayerText').value='';
+    toast(pMode==='public'?'Shared on the prayer wall':'Sent privately to the prayer team');
+  };
+
+  /* ---------- bible ---------- */
+  const PS = {
+    'Psalm 23': ['The LORD is my shepherd; I shall not want.','He maketh me to lie down in green pastures: he leadeth me beside the still waters.','He restoreth my soul: he leadeth me in the paths of righteousness for his name\'s sake.','Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.','Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over.','Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.'],
+    'Psalm 118': ['O give thanks unto the LORD; for he is good: because his mercy endureth for ever.','Let Israel now say, that his mercy endureth for ever.','Let the house of Aaron now say, that his mercy endureth for ever.','Let them now that fear the LORD say, that his mercy endureth for ever.','I called upon the LORD in distress: the LORD answered me, and set me in a large place.','The LORD is on my side; I will not fear: what can man do unto me?'],
+  };
+  let chap = 'Psalm 23', fs = 17, hl = new Set();
+  function renderBible(){
+    $('#chapName').textContent = chap;
+    $('#scripture').style.fontSize = fs+'px';
+    $('#scripture').innerHTML = PS[chap].map((v,i)=>`<span data-v="${i}" class="${hl.has(chap+i)?'hl':''}" style="cursor:pointer"><sup>${i+1}</sup>${v} </span>`).join('') + (chap==='Psalm 118'?'<p class="muted" style="margin-top:10px;font-family:Inter">… continues to verse 24: “This is the day which the LORD hath made.”</p>':'');
+    $('#chapToggle').textContent = chap==='Psalm 23' ? 'Read Psalm 118 →' : '← Back to Psalm 23';
+  }
+  $('#scripture').onclick = e => { const s=e.target.closest('[data-v]'); if(!s) return; const k=chap+s.dataset.v; hl.has(k)?hl.delete(k):hl.add(k); renderBible(); toast(hl.has(k)?'Verse highlighted':'Highlight removed'); };
+  $('#chapToggle').onclick = () => { chap = chap==='Psalm 23'?'Psalm 118':'Psalm 23'; renderBible(); $('#v-bible').scrollTop=0; };
+  $('#bigger').onclick = () => { fs=Math.min(23,fs+1); renderBible(); };
+  $('#smaller').onclick = () => { fs=Math.max(13,fs-1); renderBible(); };
+
+  /* ---------- profile ---------- */
+  function updateProfile(){
+    const joined = MIN.filter(m=>m.j);
+    $('#stMin').textContent = guest ? 0 : joined.length;
+    $('#profSub').textContent = guest ? 'Visitor' : ['Member', ...joined.slice(0,2).map(m=>m.n)].join(' · ');
+    const rs = DAYS.reduce((s,d)=>s+d.ev.filter(e=>e.g).length,0) + (heroGoing?1:0);
+    $('#stRsvp').textContent = rs;
+    $('#stGive').textContent = fmt(gifts.reduce((s,g)=>s+g.a,0));
+  }
+
+  /* ---------- reset ---------- */
+  $('#resetBtn').onclick = () => location.reload();
+
+  renderSermons(); renderMin(); renderWeek(); renderWall(); renderBible(); syncGive(); updateProfile();
+})();
+</script>
+</body>
+</html>
